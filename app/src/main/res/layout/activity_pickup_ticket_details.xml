@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_surface">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HEADER (fixed at top)                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Header wrapper: colored background extends behind status bar -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_partner_header"
+        android:elevation="3dp"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Actual header row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="Back"
+                android:padding="4dp"
+                android:src="@drawable/ic_arrow_back" />
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="0dp" />
+
+            <!-- Orange status dot -->
+            <View
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/ic_orange_dot" />
+
+            <View
+                android:layout_width="8dp"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/noto_sans_bold"
+                android:singleLine="true"
+                android:text="@string/header_title"
+                android:textColor="@color/positive_fg"
+                android:textSize="16sp" />
+
+            <!-- Separator dot -->
+            <View
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@drawable/ic_separator_dot" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/noto_sans"
+                android:text="@string/ticket_id"
+                android:textColor="@color/dark_fg"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="0dp" />
+
+            <ImageView
+                android:id="@+id/btnMenu"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="Menu"
+                android:padding="4dp"
+                android:src="@drawable/ic_more_vert" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCROLLABLE CONTENT                          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- ════════════════════════════════════ -->
+            <!-- TICKET DETAILS CARD                  -->
+            <!-- ════════════════════════════════════ -->
+
+            <!-- Card Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_header"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/noto_sans_bold"
+                    android:lineHeight="24dp"
+                    android:text="@string/card_title"
+                    android:textColor="@color/pri_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Card Body -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_body"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp">
+
+                <!-- Customer name row with call -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="16dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Customer"
+                        android:src="@drawable/ic_person" />
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="0dp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="20dp"
+                        android:text="@string/customer_name"
+                        android:textColor="@color/pri_text"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/btnCall"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Call"
+                        android:src="@drawable/ic_call" />
+                </LinearLayout>
+
+                <!-- Dashed divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@drawable/bg_dashed_divider"
+                    android:layerType="software" />
+
+                <!-- Address row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Address"
+                        android:src="@drawable/ic_location" />
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="0dp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="16dp"
+                        android:maxLines="4"
+                        android:text="@string/customer_address"
+                        android:textColor="@color/pri_text"
+                        android:textSize="12sp" />
+
+                    <ImageView
+                        android:id="@+id/btnDirections"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Directions"
+                        android:src="@drawable/ic_directions" />
+                </LinearLayout>
+
+                <!-- Device ID row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Device ID"
+                        android:src="@drawable/ic_ticket" />
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="0dp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="16dp"
+                        android:text="@string/device_id"
+                        android:textColor="@color/pri_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Router info row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Router"
+                        android:src="@drawable/ic_router" />
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="0dp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="16dp"
+                        android:text="@string/router_info"
+                        android:textColor="@color/pri_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Bill due date row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Bill"
+                        android:src="@drawable/ic_receipt" />
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="0dp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="16dp"
+                        android:text="@string/bill_due_date"
+                        android:textColor="@color/pri_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Collapse link -->
+                <LinearLayout
+                    android:id="@+id/btnCollapse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/noto_sans_semibold"
+                        android:lineHeight="16dp"
+                        android:text="@string/collapse_text"
+                        android:textColor="@color/link_label_fg"
+                        android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Collapse"
+                        android:src="@drawable/ic_arrow_up" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Card Footer - Partner working -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_footer"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Partner"
+                    android:src="@drawable/ic_partner_cap" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="0dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/noto_sans"
+                    android:lineHeight="20dp"
+                    android:text="@string/partner_working"
+                    android:textColor="@color/pri_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- ════════════════════════════════════ -->
+            <!-- COMMENTS SECTION                     -->
+            <!-- ════════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_comments_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="24dp">
+
+                <!-- Comments header -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/noto_sans_bold"
+                    android:lineHeight="24dp"
+                    android:paddingBottom="16dp"
+                    android:text="@string/comments_title"
+                    android:textColor="@color/pri_text"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/stroke_neutral_sec" />
+
+                <!-- Wiom comment bubble -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_comment_bubble"
+                    android:orientation="horizontal"
+                    android:padding="8dp">
+
+                    <!-- Wiom icon -->
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_wiom_icon">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:fontFamily="@font/noto_sans_bold"
+                            android:gravity="center"
+                            android:text="W"
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
+                    </FrameLayout>
+
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="0dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/noto_sans_semibold"
+                            android:lineHeight="20dp"
+                            android:text="@string/wiom_label"
+                            android:textColor="@color/pri_text"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/noto_sans"
+                            android:lineHeight="20dp"
+                            android:text="@string/wiom_comment"
+                            android:textColor="@color/pri_text"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Timestamp -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/noto_sans"
+                    android:gravity="end"
+                    android:lineHeight="16dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="@string/comment_timestamp"
+                    android:textColor="@color/sec_text"
+                    android:textSize="12sp" />
+
+                <!-- Comment input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_comment_input"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <EditText
+                        android:id="@+id/etComment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:fontFamily="@font/noto_sans"
+                        android:hint="@string/comment_placeholder"
+                        android:inputType="textMultiLine"
+                        android:lineHeight="24dp"
+                        android:maxLines="4"
+                        android:textColor="@color/pri_text"
+                        android:textColorHint="@color/hint_text"
+                        android:textSize="16sp" />
+
+                    <ImageView
+                        android:id="@+id/btnSendComment"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="Send"
+                        android:src="@drawable/ic_send" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ════════════════════════════════════ -->
+            <!-- CTAs                                 -->
+            <!-- ════════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:paddingVertical="4dp">
+
+                <!-- Primary CTA -->
+                <TextView
+                    android:id="@+id/btnCloseTicket"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_primary_button"
+                    android:fontFamily="@font/noto_sans_bold"
+                    android:gravity="center"
+                    android:lineHeight="24dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:text="@string/cta_close_ticket"
+                    android:textColor="@color/pri_cta_fg"
+                    android:textSize="16sp" />
+
+                <!-- Secondary CTA -->
+                <TextView
+                    android:id="@+id/btnRecharge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_secondary_button"
+                    android:fontFamily="@font/noto_sans_bold"
+                    android:gravity="center"
+                    android:lineHeight="24dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp"
+                    android:text="@string/cta_recharge"
+                    android:textColor="@color/sec_cta_fg"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

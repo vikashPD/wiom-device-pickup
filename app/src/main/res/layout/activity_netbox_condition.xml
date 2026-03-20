@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="Back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back_dark" />
+    </LinearLayout>
+
+    <!-- 4-step progress bar (steps 1-3 green, step 4 grey) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <!-- Step 1 (completed) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_step_completed" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/noto_sans"
+                android:text="@string/step_scan_done"
+                android:textColor="@color/sec_text"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Step 2 (completed) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_step_completed" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/noto_sans"
+                android:text="@string/step_photo_saved"
+                android:textColor="@color/sec_text"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Step 3 (active) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_step_completed" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/noto_sans_semibold"
+                android:text="@string/step_netbox_condition"
+                android:textColor="@color/sec_text"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Step 4 (inactive) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:background="@drawable/bg_step_inactive" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/noto_sans"
+                android:text="@string/step_otp_verified"
+                android:textColor="@color/hint_text"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Photo thumbnail with remove button -->
+            <FrameLayout
+                android:layout_width="180dp"
+                android:layout_height="180dp">
+
+                <ImageView
+                    android:id="@+id/ivPhotoThumb"
+                    android:layout_width="180dp"
+                    android:layout_height="180dp"
+                    android:background="@drawable/bg_photo_container"
+                    android:clipToOutline="true"
+                    android:contentDescription="Netbox photo"
+                    android:scaleType="centerCrop" />
+
+                <ImageView
+                    android:id="@+id/btnRemovePhoto"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_remove_photo"
+                    android:contentDescription="Remove"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_close_white" />
+            </FrameLayout>
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/noto_sans_bold"
+                android:lineHeight="28dp"
+                android:text="@string/condition_title"
+                android:textColor="@color/pri_text"
+                android:textSize="20sp" />
+
+            <!-- Subtitle -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/noto_sans"
+                android:lineHeight="24dp"
+                android:text="@string/condition_subtitle"
+                android:textColor="@color/sec_text"
+                android:textSize="16sp" />
+
+            <!-- Option 1: Good condition -->
+            <LinearLayout
+                android:id="@+id/optionGood"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_option_card_unselected"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/radioGood"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Option"
+                    android:src="@drawable/ic_radio_unchecked" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/noto_sans"
+                    android:lineHeight="20dp"
+                    android:text="@string/condition_good"
+                    android:textColor="@color/pri_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Option 2: Minor damage -->
+            <LinearLayout
+                android:id="@+id/optionMinorDamage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_option_card_unselected"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/radioMinorDamage"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Option"
+                    android:src="@drawable/ic_radio_unchecked" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/noto_sans"
+                    android:lineHeight="20dp"
+                    android:text="@string/condition_minor_damage"
+                    android:textColor="@color/pri_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Option 3: Broken -->
+            <LinearLayout
+                android:id="@+id/optionBroken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_option_card_unselected"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/radioBroken"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Option"
+                    android:src="@drawable/ic_radio_unchecked" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/noto_sans"
+                    android:lineHeight="20dp"
+                    android:text="@string/condition_broken"
+                    android:textColor="@color/pri_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Adapter question (hidden until condition selected) -->
+            <LinearLayout
+                android:id="@+id/adapterSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/noto_sans_bold"
+                    android:lineHeight="28dp"
+                    android:text="@string/adapter_question"
+                    android:textColor="@color/pri_text"
+                    android:textSize="20sp" />
+
+                <!-- Adapter Yes -->
+                <LinearLayout
+                    android:id="@+id/optionAdapterYes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_option_card_unselected"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/radioAdapterYes"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Option"
+                        android:src="@drawable/ic_radio_unchecked" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="20dp"
+                        android:text="@string/adapter_yes"
+                        android:textColor="@color/pri_text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Adapter No -->
+                <LinearLayout
+                    android:id="@+id/optionAdapterNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_option_card_unselected"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/radioAdapterNo"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Option"
+                        android:src="@drawable/ic_radio_unchecked" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_sans"
+                        android:lineHeight="20dp"
+                        android:text="@string/adapter_no"
+                        android:textColor="@color/pri_text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom CTA (hidden until option selected) -->
+    <TextView
+        android:id="@+id/btnNext"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_primary_button"
+        android:fontFamily="@font/noto_sans_bold"
+        android:gravity="center"
+        android:lineHeight="24dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp"
+        android:text="@string/cta_condition_next"
+        android:textColor="@color/pri_cta_fg"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+</LinearLayout>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wiom Partner</string>
+
+    <!-- Header -->
+    <string name="header_title">नेट बॉक्स पिकअप</string>
+    <string name="ticket_id">ABC123</string>
+
+    <!-- Ticket Details -->
+    <string name="card_title">नेट बॉक्स वापस लाना है</string>
+    <string name="customer_name">Iqbal Singh</string>
+    <string name="customer_address">315/274 Ground Floor, Westend Marg, Saiyad Ul Ajaib Extension, Saket, New Delhi, Delhi 110030</string>
+    <string name="device_id">B123CD45THC42069</string>
+    <string name="router_info">CBD12369 (V 7.0 OWL)</string>
+    <string name="bill_due_date">पिछले बिल की देय तारीख: 18 जून  2024</string>
+    <string name="collapse_text">बंद करें</string>
+    <string name="partner_working">आप काम कर रहे हैं</string>
+
+    <!-- Timeline -->
+    <string name="timeline_start">7 अगस्त</string>
+    <string name="timeline_end_bold">15 अगस्त</string>
+    <string name="timeline_end_suffix"> तक काम पूरा करें</string>
+
+    <!-- Comments -->
+    <string name="comments_title">कमेंट</string>
+    <string name="wiom_label">Wiom:</string>
+    <string name="wiom_comment">कस्टमर के घर से नेट बॉक्स को वापस लाना है, 15 अगस्त से पहले ले आना</string>
+    <string name="comment_timestamp">12:15 PM, 21 January 2024</string>
+    <string name="comment_placeholder">अपनी कमेंट टाइप करें</string>
+
+    <!-- CTAs -->
+    <string name="cta_close_ticket">टिकट बंद करें</string>
+    <string name="cta_recharge">कस्टमर को रिचार्ज करना है</string>
+
+    <!-- Bottom Sheet -->
+    <string name="bottom_sheet_title">क्या आप नेट बॉक्स वापस ले आए?</string>
+    <string name="option_no">नहीं</string>
+    <string name="option_yes">हाँ</string>
+
+    <!-- Scanner -->
+    <string name="scanner_instruction">नेटबॉक्स ID को स्कैनर के बीच में रखें</string>
+    <string name="scanner_cta">स्कैन शुरू करें</string>
+    <string name="camera_permission_required">कैमरा अनुमति आवश्यक है</string>
+    <string name="scan_failed">स्कैन ढंग से नहीं हो पाया</string>
+    <string name="scanner_retry_cta">फिर से स्कैन करें</string>
+
+    <!-- Photo Info Screen -->
+    <string name="step_scan_done">स्कैन सफल</string>
+    <string name="step_photo_saved">फोटो सेव\nहो गयी</string>
+    <string name="step_netbox_condition">नेटबॉक्स\nकी हालत</string>
+    <string name="step_otp_verified">OTP वेरीफाई\nहो गया</string>
+    <string name="photo_info_title">अब नेटबॉक्स की एक साफ़ फोटो लें</string>
+    <string name="photo_hint_correct">नेट बॉक्स ID और QR को साफ़ दिखाएं</string>
+    <string name="photo_hint_incorrect">नेट बॉक्स ID और QR अधूरा या धुंधला ना हों</string>
+    <string name="cta_take_photo">फोटो खींचें</string>
+
+    <!-- Camera Screen -->
+    <string name="camera_instruction">नेट बॉक्स को फ़्रेम के बीच में रखें, नंबर साफ़ दिखना चाहिए</string>
+
+    <!-- Photo Confirmation Screen -->
+    <string name="photo_confirm_title">क्या यह फोटो ठीक है?</string>
+    <string name="photo_confirm_subtitle">देख लें की नेट बॉक्स ID और QR साफ़ दिख रहे हों</string>
+    <string name="cta_photo_confirm">फोटो में नेटबॉक्स साफ़ दिख रहा है</string>
+
+    <!-- Netbox Condition Screen -->
+    <string name="condition_title">नेटबॉक्स किस हालत में है?</string>
+    <string name="condition_subtitle">इस जानकारी को वेरीफाई किया जायेगा</string>
+    <string name="condition_good">नेटबॉक्स अच्छी हालत में है, कोई नुक्सान नहीं</string>
+    <string name="condition_minor_damage">हल्का नुक्सान है, पर दुबारा इस्तेमाल हो जायेगा</string>
+    <string name="condition_broken">नेटबॉक्स टूटा हुआ है, इस्तेमाल नहीं हो पायेगा</string>
+    <string name="cta_condition_next">आगे बढ़ें</string>
+    <string name="adapter_question">क्या एडाप्टर वापस मिला?</string>
+    <string name="adapter_yes">हाँ, मिल गया</string>
+    <string name="adapter_no">नहीं मिला</string>
+
+    <!-- OTP Screen -->
+    <string name="otp_title">यह OTP शेयर करें और कस्टमर से ऐप में डालने के लिए कहें</string>
+    <string name="otp_info">OTP वेरीफाई होते ही कस्टमर को उनकी नेटबॉक्स सिक्योरिटी रिफंड की जानकारी मिल जाएगी</string>
+    <string name="otp_next">Next</string>
+
+    <!-- Success Screen -->
+    <string name="pickup_success">नेट बॉक्स का पिकअप\nपूरा हो गया</string>
+
+    <!-- Control Dashboard -->
+    <string name="dashboard_title">Device Pickup — Control Dashboard</string>
+    <string name="scan_section">Scan Behavior</string>
+    <string name="scan_success_first">Scan Success (1st attempt)</string>
+    <string name="scan_fail_then_success">Fail then Success</string>
+    <string name="scan_fail_3_times">Fail 3 times → Show Popup</string>
+    <string name="otp_section">OTP Behavior</string>
+    <string name="otp_auto">Auto (5 sec)</string>
+    <string name="otp_manual">Manual (Customer enters OTP)</string>
+    <string name="launch_app">Launch App</string>
+
+    <!-- Scan Failed Dialog -->
+    <string name="scan_failed_title">नेटबॉक्स ID स्कैन नहीं हो सकी</string>
+    <string name="scan_failed_instruction_1">पक्का करें की आप सही नेटबॉक्स को ही स्कैन कर रहे हैं</string>
+    <string name="scan_failed_instruction_2">नेटबॉक्स ID स्कैनर में साफ़ दिखनी चाहिए</string>
+    <string name="scan_retry">दोबारा स्कैन करें</string>
+    <string name="need_more_help">और मदद चाहिए?</string>
+
+    <!-- OTP Manual -->
+    <string name="otp_manual_confirm">Customer ने OTP डाल दिया</string>
+
+    <!-- Help Flow — Info Screen -->
+    <string name="help_info_title">स्कैन नहीं हो पाया? कोई बात नहीं</string>
+    <string name="help_info_subtitle">नेट बॉक्स की साफ़ फोटो लें ताकि हम ID वेरीफाई कर सकें</string>
+    <string name="help_instruction_1">नेट बॉक्स के ऊपर की स्टिकर ID साफ़ दिखनी चाहिए</string>
+    <string name="help_instruction_2">फोटो में पूरा नेट बॉक्स आना चाहिए</string>
+    <string name="help_instruction_3">फोटो धुंधली या अंधेरे में नहीं होनी चाहिए</string>
+    <string name="help_cta_take_photo">नेट बॉक्स की साफ़ फोटो लें</string>
+
+    <!-- Help Flow — Additional Info Screen -->
+    <string name="help_additional_title">अब स्टिकर ID की\nक्लोज़-अप फोटो लें</string>
+    <string name="help_additional_subtitle">नेट बॉक्स पर लगी स्टिकर ID को ज़ूम करके साफ़ फोटो लें</string>
+    <string name="help_photo1_done">नेट बॉक्स की फोटो सेव हो गयी ✓</string>
+    <string name="help_cta_take_sticker_photo">स्टिकर ID की फोटो लें</string>
+    <string name="help_sticker_hint_correct">स्टिकर ID नंबर साफ़ दिखना चाहिए</string>
+    <string name="help_sticker_hint_incorrect">स्टिकर ID धुंधली या कटी हुई नहीं होनी चाहिए</string>
+</resources>

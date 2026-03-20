@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WiomDevicePickup" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/pri_cta_bg</item>
+        <item name="colorPrimaryVariant">@color/bg_partner_header</item>
+        <item name="colorOnPrimary">@color/pri_cta_fg</item>
+        <item name="android:statusBarColor">@color/bg_partner_header</item>
+        <item name="android:navigationBarColor">@color/bg_surface</item>
+        <item name="android:windowBackground">@color/bg_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.WiomScanner" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

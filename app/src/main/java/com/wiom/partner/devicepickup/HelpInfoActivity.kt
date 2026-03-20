@@ -1,0 +1,36 @@
+package com.wiom.partner.devicepickup
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+
+class HelpInfoActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        window.statusBarColor = getColor(R.color.bg_surface)
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+
+        setContentView(R.layout.activity_help_info)
+
+        // Close button
+        findViewById<ImageView>(R.id.btnClose).setOnClickListener {
+            finish()
+        }
+
+        // Take photo CTA — launch camera in help flow step 1
+        findViewById<TextView>(R.id.btnTakePhoto).setOnClickListener {
+            val intent = Intent(this, NetBoxCameraActivity::class.java)
+            intent.putExtra("help_flow", true)
+            intent.putExtra("help_step", 1)
+            startActivity(intent)
+            finish()
+        }
+
+        DevOverlay.attach(this)
+    }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background -->
+    <color name="bg_surface">#FAF9FC</color>
+    <color name="bg_neutral_pri">#FAF9FC</color>
+    <color name="bg_neutral_sec">#F1EDF7</color>
+    <color name="bg_neutral_tertiary">#E8E4F0</color>
+    <color name="bg_partner_header">#443152</color>
+
+    <!-- Text -->
+    <color name="pri_text">#161021</color>
+    <color name="sec_text">#665E75</color>
+    <color name="hint_text">#A7A1B2</color>
+    <color name="dark_fg">#FAF9FC</color>
+    <color name="positive_fg">#FAF9FC</color>
+
+    <!-- Actions -->
+    <color name="pri_cta_bg">#D9008D</color>
+    <color name="pri_cta_fg">#FAF9FC</color>
+    <color name="sec_cta_bg">#FFE5F6</color>
+    <color name="sec_cta_fg">#D9008D</color>
+    <color name="link_label_fg">#D9008D</color>
+
+    <!-- Stroke -->
+    <color name="stroke_neutral_pri">#E8E4F0</color>
+    <color name="stroke_neutral_sec">#D7D3E0</color>
+
+    <!-- Other -->
+    <color name="shadow_color">#26000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="orange_status">#FF8A00</color>
+    <color name="timeline_grey">#C4BFD0</color>
+    <color name="timeline_pink">#D9008D</color>
+</resources>

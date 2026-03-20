@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/noto_sans_bold"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="8dp"
+        android:text="@string/dashboard_title"
+        android:textColor="@color/pri_text"
+        android:textSize="20sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- Scan Behavior Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/noto_sans_semibold"
+                android:text="@string/scan_section"
+                android:textColor="@color/sec_text"
+                android:textSize="13sp"
+                android:textAllCaps="true"
+                android:letterSpacing="0.05"
+                android:paddingBottom="12dp" />
+
+            <RadioGroup
+                android:id="@+id/rgScanMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbScanSuccess"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_radio_button"
+                    android:button="@null"
+                    android:drawableEnd="@drawable/ic_radio_unchecked"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/noto_sans"
+                    android:padding="16dp"
+                    android:text="@string/scan_success_first"
+                    android:textColor="@color/pri_text"
+                    android:textSize="15sp" />
+
+                <RadioButton
+                    android:id="@+id/rbScanFailThenSuccess"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:drawableEnd="@drawable/ic_radio_unchecked"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/noto_sans"
+                    android:padding="16dp"
+                    android:text="@string/scan_fail_then_success"
+                    android:textColor="@color/pri_text"
+                    android:textSize="15sp" />
+
+                <RadioButton
+                    android:id="@+id/rbScanFail3Times"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_radio_button"
+                    android:button="@null"
+                    android:drawableEnd="@drawable/ic_radio_unchecked"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/noto_sans"
+                    android:padding="16dp"
+                    android:text="@string/scan_fail_3_times"
+                    android:textColor="@color/pri_text"
+                    android:textSize="15sp" />
+            </RadioGroup>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="24dp"
+                android:background="@color/stroke_neutral_pri" />
+
+            <!-- OTP Behavior Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/noto_sans_semibold"
+                android:text="@string/otp_section"
+                android:textColor="@color/sec_text"
+                android:textSize="13sp"
+                android:textAllCaps="true"
+                android:letterSpacing="0.05"
+                android:paddingBottom="12dp" />
+
+            <RadioGroup
+                android:id="@+id/rgOtpMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbOtpAuto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:drawableEnd="@drawable/ic_radio_unchecked"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/noto_sans"
+                    android:padding="16dp"
+                    android:text="@string/otp_auto"
+                    android:textColor="@color/pri_text"
+                    android:textSize="15sp" />
+
+                <RadioButton
+                    android:id="@+id/rbOtpManual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_radio_button"
+                    android:button="@null"
+                    android:drawableEnd="@drawable/ic_radio_unchecked"
+                    android:drawablePadding="12dp"
+                    android:fontFamily="@font/noto_sans"
+                    android:padding="16dp"
+                    android:text="@string/otp_manual"
+                    android:textColor="@color/pri_text"
+                    android:textSize="15sp" />
+            </RadioGroup>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Launch App Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface"
+        android:elevation="8dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp">
+
+        <TextView
+            android:id="@+id/btnLaunchApp"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_primary_button"
+            android:fontFamily="@font/noto_sans_bold"
+            android:gravity="center"
+            android:text="@string/launch_app"
+            android:textColor="@color/pri_cta_fg"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+</LinearLayout>
